@@ -808,7 +808,7 @@ C4Container
         ContainerDb(redis, "Redis (ElastiCache)", "Redis 7", "Caché, sesiones, rate limiting, pub/sub RT")
         ContainerDb(s3, "Amazon S3", "Object Storage", "CVs, documentos, imágenes")
         ContainerDb(pinecone, "Pinecone", "Vector DB", "Embeddings de candidatos y ofertas")
-        ContainerDb(kafka, "Apache Kafka (MSK)", "Event Broker", "Eventos de dominio entre microservicios")
+        Container(kafka, "Apache Kafka (MSK)", "Event Broker", "Eventos de dominio entre microservicios")
     }
 
     System_Ext(ext_systems, "Sistemas Externos", "LinkedIn, Calendar, Zoom, HRIS, SendGrid")
@@ -837,7 +837,7 @@ C4Container
     Rel(interview_svc, ext_systems, "Calendar API + Video links", "OAuth2 / REST")
     Rel(job_svc, ext_systems, "Publica a job boards", "REST API")
     Rel(notif_svc, ext_systems, "Envía emails via SendGrid/SES", "REST API")
-    Rel(app_svc, hris, "Traspasa contratados", "REST API")
+    Rel(app_svc, ext_systems, "Traspasa contratados al HRIS", "REST API")
 ```
 
 > **Nota**: El Diagrama C4 de Nivel 3 (Component) del **AI Screening Service** — el contenedor más complejo y diferenciador de LTI — se desarrolla en detalle en la siguiente sección.
